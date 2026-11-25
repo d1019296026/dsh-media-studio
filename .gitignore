@@ -1,0 +1,15 @@
+# 生成产物与本地设置都不属于源码
+media-*
+*.log
+
+# 本机配置里可能带路径，不入库
+.media-studio.local.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 依赖
+node_modules/

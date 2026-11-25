@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Media generation",
+    "description": "Configure API keys for Alibaba Bailian, ByteDance Ark, Doubao speech and MiniMax under Settings, then ask the agent in chat to generate images, video, speech, or clone a voice. Keys stay in this machine's credential store."
+  }
+}
