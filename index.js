@@ -10,7 +10,7 @@
 
 import { mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir, homedir } from 'node:os'
-import { basename, extname, join, resolve as resolvePath, sep } from 'node:path'
+import { extname, join, resolve as resolvePath, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { capabilityMatrix, MODEL_CATALOG, ProviderError, providers } from './providers.js'
 
