@@ -11,24 +11,38 @@
 
 | 能力 | 工具 | 阿里百炼 | 字节 | MiniMax |
 |---|---|---|---|---|
-| 生图 | `media_draw_image` | 万相（异步任务） | 方舟 Seedream（同步） | image-01（同步） |
-| 生视频 | `media_draw_video` | 万相（异步） | 方舟 Seedance（异步） | Hailuo（异步，需换下载地址） |
-| 语音合成 | `media_speak` | CosyVoice / qwen3-tts | 豆包语音 V3（chunked） | T2A v2（hex 音频） |
-| 语音复刻 | `media_clone_voice` | 声音复刻（两族字段不同） | 声音复刻 V3（训练轮询） | voice_clone（两步） |
+| 生图 | `media_draw_image` | 千问图像 3.0（DashScope 同步） | 方舟 Seedream 5.5（同步） | MiniMax-H3-Image（`/v1/images/generations` 同步） |
+| 生视频 | `media_draw_video` | 万相 3.0（异步，All-in-One 有声） | 方舟 Seedance 2.5（异步，有声） | MiniMax-H3（`/v2/video_generation` 异步，多模态 `content[]`） |
+| 语音合成 | `media_speak` | CosyVoice v3（60 个普通话系统音色，默认 `longqiang_v3`）；v3.5（仅复刻音色） | 豆包 Seed-TTS 3.0（35 个简体中文系统音色，默认 `multi_female_jiaochuannv_v3_uranus_bigtts`） | T2A v2（hex 音频） |
 
-工具不指定 `provider` 时自动挑第一个配好 Key 的服务商；四个工具都没有 Key 可用时，会直接说清缺哪个环境变量，而不是回一个上游 401。
+语音复刻（`media_clone_voice`）暂时从设置页隐藏，但工具本身保留、可直接让 Agent 调用；它复刻出来的音色 ID 是阿里 CosyVoice v3.5 合成语音的前提。
+
+工具不指定 `provider` 时，**所有配好 Key 的服务商会一起出现在模型选择框里**（按服务商分组，标签形如「阿里 · 千问图像 3.0（qwen-image-3.0）」），选哪家的模型就用哪家，不再默认第一家；工具没有 Key 可用时，会直接说清缺哪个环境变量，而不是回一个上游 401。
+
+## 选参数
+
+可以在设置 → 多媒体生成里，**按每家服务商卡片分别配置**各自的「默认生成参数」（记在 `$DSH_HOME/media-studio.json` 的 `defaults.{aliyun,bytedance,minimax}` 下）；聊天里明确提到对应参数时会覆盖默认值：
+
+- **生图质量 / 比例**：阿里支持 `1K` / `2K`（出厂默认 `1K`），字节支持 `1K` / `2K` / `4K`（出厂默认 `2K`），MiniMax 用 `area` 面积档位 `1K` / `2K` / `4K`（出厂默认 `4K`）加 `aspect_ratio`（出厂默认 `auto`）。阿里也可以用 `size` 直接给具体尺寸「宽*高」（面积须在 512²~2560² 之间），填了就覆盖 `quality`；MiniMax 的 `size` 传具体像素时**不能再带** `aspect_ratio` / `area`（上游会 400）。
+- **视频清晰度**：阿里与字节支持 `480P` / `720P` / `1080P`（出厂默认：阿里 `1080P`、字节 `720P`；但 Seedance 2.5 **flash** 只到 `720P`），MiniMax H3 只支持 `768P` / `2K`（出厂默认 `2K`）。
+- **参数不合法时会先弹窗确认**，不会静默改掉：比如 MiniMax 视频要 3 秒（最短 4 秒）、Seedance 2.5-flash 要 1080P、MiniMax 文生视频给了 `adaptive` 比例——插件会弹窗说明哪里不合法、合法范围是什么，并给出建议值（如「时长：3 → 4」）。点「按建议值继续」才生成，点「取消」或直接关掉弹窗则本次不生成、不扣费。视频时长范围：阿里 wan3.0 与字节 Seedance 2.5 为 4~30 秒，MiniMax H3 为 4~15 秒。
+- **音色**：阿里每个语音模型**独立配置**默认音色（`defaults.aliyun.ttsVoices`）：`cosyvoice-v3-flash` 列出官方全部 60 个中文普通话系统音色（默认 `longqiang_v3`），`cosyvoice-v3-plus` 列出 `longanyang` / `longanhuan`（默认 `longanyang`），`cosyvoice-v3.5-*` 仅列出该模型对应的复刻/设计音色。
+- **字节音色**：豆包 Seed-TTS 3.0 的默认音色在字节卡片里按场景分组下拉选择（`defaults.bytedance.ttsVoice`），取自[火山官方音色列表](https://docs.volcengine.com/docs/doubao-voice/voice-list-3-0-1)，**只收录简体中文**（已剔除粤语 / 长沙话 / 河南话 / 四川话等方言与英语言音色），默认 `multi_female_jiaochuannv_v3_uranus_bigtts`（娇喘女）。已保存的复刻槽位（`S_` 开头）或自定义 ID 会作为「已保存的自定义音色」保留在下拉框里。
+- **MiniMax 音色**：speech-2.8-hd / speech-2.8-turbo 的默认音色在 MiniMax 卡片里按场景分组下拉选择（`defaults.minimax.ttsVoice`），取自[MiniMax 官方音色列表](https://platform.minimax.cn/docs/faq/system-voice-id)，**只收录中文普通话**（已剔除粤语与英 / 日 / 韩 / 西 / 葡 / 法等外语音色），共 58 个，默认 `Chinese (Mandarin)_Warm_Bestie`（温暖闺蜜）。
+- 旧版本留下的字节默认音色空值会在读取时自动升级为新的出厂默认音色；在新版下拉框里主动选「留空」是明确的用户决定，会一直保留（表示不传 speaker、由服务商兜底）。
 
 ## 选模型
 
 说出「画图」「生成视频」之后，**工具会先弹出一个选择框让你挑模型**，选完才开始生成。原因是各家的模型在画质、速度、单价上差别很大，这个决定不该由 Agent 替你猜。
 
-- 候选按服务商分组，每项都带模型 ID 和人话说明（如「万相 2.5 文生图（wan2.5-t2i-preview）· 默认，通用写实与插画」）。
-- 只有三种情况会跳过弹框：你在这一轮里已经点名了模型（直接用它）、调用方拿不到交互通道（如子智能体，退回第一个启用的模型）、你取消了选择（同样退回第一个启用的，不会中断）。
+- 候选来自**所有配好 Key 的服务商**，每项都带服务商名、模型 ID 和人话说明（如「阿里 · 千问图像 3.0 Pro（qwen-image-3.0-pro）· 默认，旗舰画质」）。选哪家的模型，服务商就跟着定下来。
+- 候选在 2～12 个时，列表底部会多一个 **「全部模型各生成一张 / 一段 / 一条」**：一次把所有候选都跑一遍，跨服务商并行，单个失败不影响其余出结果。
+- 只有三种情况会跳过弹框：你在这一轮里已经点名了模型（直接用它）、调用方拿不到交互通道（如子智能体）、你取消了选择。后两种情况会退回「第一家在该能力下还有启用模型的服务商」的默认模型，不会中断。
 - 默认模型就是该能力下**第一个启用的**模型，所以关掉某个模型会连带改变默认值。
 
 ## 管理模型清单
 
-设置 → 多媒体 → 每家卡片里的「可选模型」：
+设置 → 多媒体 → 每家卡片里的「可选模型」（默认展开）：
 
 - **勾选框**决定这个模型能不能被用。取消勾选后它不出现在 Agent 的选择框里，**也不能被按名字调用** —— Host 会直接拒绝，避免「设置里关了但工具还在用」。
 - 内置模型只能关，不能删（删了下次更新会重新冒出来，显得很怪）。
@@ -45,9 +59,10 @@
 |---|---|
 | `DASHSCOPE_API_KEY` | 阿里四项能力 |
 | `ARK_API_KEY` | 字节生图与生视频 |
-| `SPEECH_API_KEY` | 字节语音合成与声音复刻（新版控制台） |
-| `SPEECH_APP_ID` + `SPEECH_ACCESS_TOKEN` | 字节语音（旧版控制台，二选一） |
+| `SPEECH_API_KEY` | 字节语音合成与声音复刻 |
 | `MINIMAX_API_KEY` | MiniMax 四项能力 |
+
+字节语音只支持新版控制台的单个 API Key。旧版控制台的 `SPEECH_APP_ID` + `SPEECH_ACCESS_TOKEN` 组合已移除：目录里唯一的语音模型是 `seed-tts-3.0`，它走的新协议只认 `X-Api-Key`，旧版凭证配上去每次都会 401，而设置页却会显示「已配置」——比直接不支持更难排查。
 
 如果本机已配过同类凭证（`ALIBABA_API_KEY`、`MINIMAX_CN_API_KEY`、`BYTEDANCE_API_KEY` 等），插件会按别名回退使用，并在设置页标明「借用了本机已有的 …」。这些值可能属于另一个业务空间，上游未必认，失败时应当填自己的。
 
@@ -77,4 +92,11 @@
 - 结果链接是临时的（阿里与字节 24 小时，MiniMax 的视频下载地址 1 小时）。工具会把产物落盘到你配置的存储目录（默认系统临时目录下的 `dsh-media-studio`），并在返回里给出本地路径。
 - 生视频与字节的语音训练是同步等待型：工具内部轮询，通常几十秒到几分钟，超过内部上限会带 taskId 报错，方便后续追问。
 - 字节的后付费自定义音色首次合成即转正并收槽位费，且 7 天不合成会被删除；想避开就用 `speaker_slot` 填控制台已购的 `S_` 开头槽位。
+- 阿里 CosyVoice v3.5（plus / flash）**不支持任何系统音色**：用它们合成语音时 `voice` 必须是 `media_clone_voice` 复刻出来的音色 ID，留空会被工具直接拦下并提示先复刻。
+- 阿里万相 3.0 与字节 Seedance 2.5 单次视频最长 30 秒；MiniMax H3 最长 15 秒，超出会弹窗确认是否按建议值继续。
+- **MiniMax-H3 的视频协议与旧版 Hailuo 完全不同**：走 `/v2/video_generation`，输入是多模态 `content[]`（`text` 必填，图生视频用 `image_url` + `role=first_frame`），成功后直接给 `task.content.url`，不再需要 v1 那套「`file_id` 再换下载地址」。另外文生视频的 `ratio` 必填且不能是 `adaptive`，图生视频的 `ratio` 恒为 `adaptive`。
+- **MiniMax-H3-Image 只要有一张成功就返回 200**，失败原因藏在 `data[].error` 里，所以必须逐项检查，不能只看 HTTP 状态码。
+- MiniMax 视频查询若拿不到任务状态（响应体里没有 `task.status`），会**立刻报错**而不是当成 `queued` 继续轮询——否则外层会空转到 540 秒死线，最后只报「等待出片超时」，真正的失败原因（余额不足 / taskId 无效等）全丢。
 - MiniMax 的声音复刻需要账号完成实名认证，否则返回 `2038`。
+- **字节语音合成有两套互不相通的协议**，插件按模型自动分流：`seed-tts-3.0` 走新协议（`voice.cn-beijing.volces.com`，音色在 URL 路径里、`model_id` 在 body、鉴权只需 `X-Api-Key`）；`seed-tts-2.0` / `1.0` 与 `S_` 开头的复刻音色走旧的 `openspeech.bytedance.com/api/v3/tts/unidirectional`。用错协议的表现是 **403 且不带任何错误体**，极易被误判成“没权限”或“没额度”——这是本插件之前踩过的坑。
+- 视频时长三家最短都是 **4 秒**。参数不合法时不会静默夹取，而是弹窗让用户确认是否按建议值继续（见「选参数」）。字节对越界参数返回的是 404 而不是 400，所以在发请求前就必须挡住。

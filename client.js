@@ -50,6 +50,47 @@ window.__ModuleLoader__.load({
       'storage.defaultHint': '（系统临时目录，可能被系统清理）',
       'storage.saved': '目录已保存',
       'storage.hint': '目录必须存在或可创建，并且这个账号能写入 —— 保存时会实际试写一次来确认。',
+      'defaults.title': '默认生成参数',
+      'defaults.desc': '聊天里没单独指定参数时按这里执行；对话里明确提到会覆盖默认值。',
+      'defaults.imageQuality': '默认生图质量',
+      'defaults.imageQualityHint.aliyun': '阿里千问图像（1K=1024×1024，2K=2048×2048）；指定具体 size 时覆盖。',
+      'defaults.imageQualityHint.bytedance': '字节方舟 Seedream 档位（1K / 2K / 4K）；指定具体 size 时覆盖。',
+      'defaults.imageQualityHint.minimax': 'MiniMax-H3-Image 面积档位（1K / 2K / 4K，默认 2K）；指定具体 size 时覆盖。',
+      'defaults.imageAspectRatio': '默认生图比例',
+      'defaults.imageAspectRatioHint': 'MiniMax-H3-Image 默认画幅比例；auto 表示由模型按内容决定。',
+      'defaults.aspectAuto': 'auto（由模型决定）',
+      'defaults.quality.1K': '1K（更快更便宜）',
+      'defaults.quality.2K': '2K（更清晰更大）',
+      'defaults.quality.4K': '4K（超清）',
+      'defaults.videoResolution': '默认视频清晰度',
+      'defaults.videoResolutionHint': '对话里说明清晰度时会覆盖默认值。',
+      'defaults.resolution.480P': '480P（最快最便宜）',
+      'defaults.resolution.720P': '720P（均衡）',
+      'defaults.resolution.768P': '768P（标准）',
+      'defaults.resolution.1080P': '1080P（最清晰）',
+      'defaults.resolution.2K': '2K（超清）',
+      'defaults.ttsVoice': 'CosyVoice 各模型默认音色',
+      'defaults.ttsVoice.bytedance': '默认音色（豆包语音 3.0）',
+      'defaults.ttsVoiceCustom': '默认音色 ID（可选）',
+      'defaults.ttsVoiceHint.bytedance': '豆包语音 3.0 的官方简体中文音色（已剔除方言与外语）；默认「娇喘女」。留空则由服务商自行决定。',
+      'defaults.voiceProviderDefault': '留空（由服务商决定）',
+      'defaults.voiceCustomSaved': '已保存的自定义 / 复刻音色',
+      'defaults.ttsVoice.minimax': '默认音色（MiniMax）',
+      'defaults.ttsVoiceHint.minimax': 'MiniMax 官方中文普通话音色（已剔除粤语与外语）；默认「温暖闺蜜」。留空则由服务商自行决定。',
+      'defaults.ttsVoicePlaceholder.minimax': '留空用默认音色，或填自定义 voice_id',
+      'defaults.voiceAuto': '每次生成时选择',
+      'defaults.groupSystem': '系统音色',
+      'defaults.groupCloned': '账号复刻音色',
+      'defaults.refreshVoices': '刷新复刻音色',
+      'defaults.loadingVoices': '正在拉取账号复刻音色…',
+      'defaults.voicesUnconfigured': '系统音色可直接选用；配置百炼 API Key 后还可拉取各模型的账号复刻音色。',
+      'defaults.voicesEmpty': '各音频模型按官方支持列表分别展示可用音色；v3.5 仅支持对应模型的复刻/设计音色。',
+      'defaults.voicesHint': '每个语音模型独立保存默认音色，只展示该模型官方支持的音色；上方取消勾选模型后会同步隐藏。',
+      'defaults.modelClonedOnly': '仅支持该模型的复刻/设计音色（当前账号暂无）',
+      'defaults.noEnabledTts': '当前没有启用的语音合成模型，请在上方「可选模型」里勾选至少一个。',
+      'defaults.save': '保存',
+      'defaults.clear': '清除',
+      'defaults.saved': '默认设置已保存',
       'keys.title': 'API Key',
       'keys.desc': 'Key 只写入本机凭证存储，页面、对话与日志都只看到「已配置 / 未配置」，不会回显明文。',
       'keys.save': '保存',
@@ -58,31 +99,25 @@ window.__ModuleLoader__.load({
       'keys.present': '已配置',
       'keys.absent': '未配置',
       'keys.unavailable': '当前 profile 没有可用的凭证存储，无法保存 Key。',
-      'keys.scope.aliyun': '控制生图、生视频、语音合成与声音复刻',
-      'keys.scope.bytedance': '方舟控制生图与生视频；豆包语音控制语音合成与声音复刻',
+      'keys.scope.aliyun': '控制生图、生视频与语音合成',
+      'keys.scope.bytedance': '方舟控制生图与生视频；豆包语音控制语音合成',
       'keys.scope.minimax': '控制全部四项能力',
       'keys.label.dashscopeApiKey': '百炼 API Key',
       'keys.label.arkApiKey': '方舟 API Key',
-      'keys.label.speechApiKey': '豆包语音 API Key（新版控制台）',
-      'keys.label.speechAppId': '豆包语音 APPID（旧版控制台）',
-      'keys.label.speechAccessToken': '豆包语音 Access Token（旧版控制台）',
+      'keys.label.speechApiKey': '豆包语音 API Key',
       'keys.label.minimaxApiKey': 'MiniMax API Key',
-      'keys.hint.dashscopeApiKey': '百炼控制台的 API Key（sk- 开头）。生图、生视频、语音合成、声音复刻都用它。',
+      'keys.hint.dashscopeApiKey': '百炼控制台的 API Key（sk- 开头）。生图、生视频、语音合成都用它。',
       'keys.hint.arkApiKey': '火山方舟控制台的 API Key。生图与生视频用它。',
-      'keys.hint.speechApiKey': '豆包语音新版控制台的单个 API Key。语音合成与声音复刻用它。',
-      'keys.hint.speechAppId': '豆包语音旧版控制台的 APPID。与 Access Token 配对使用。',
-      'keys.hint.speechAccessToken': '豆包语音旧版控制台的 Access Token。与 APPID 配对使用。',
+      'keys.hint.speechApiKey': '豆包语音控制台的 API Key。语音合成用它。',
       'keys.hint.minimaxApiKey': 'MiniMax 控制台的 API Key。四项能力都用它。',
       'tools.title': 'Agent 能做什么',
-      'tools.desc': '这四个工具已经挂在当前会话上，直接用中文说出来就行，不必记工具名。',
+      'tools.desc': '这三个工具已经挂在当前会话上，直接用中文说出来就行，不必记工具名。',
       'tools.image.name': '生成图片',
       'tools.image.example': '「用万相画一只坐在窗台上的橘猫，16:9」',
       'tools.video.name': '生成视频',
       'tools.video.example': '「用 Seedance 做一段 5 秒的海浪视频」',
       'tools.tts.name': '语音合成',
       'tools.tts.example': '「把这段话用字节的音色念出来」',
-      'tools.voice.name': '声音复刻',
-      'tools.voice.example': '「用我这段录音复刻一个音色，叫 my_voice」',
       'common.refresh': '刷新状态',
       'common.retry': '重试',
       'common.running': '保存中…',
@@ -129,6 +164,47 @@ window.__ModuleLoader__.load({
       'storage.defaultHint': ' (system temp folder; the OS may clean it)',
       'storage.saved': 'Folder saved',
       'storage.hint': 'The folder must exist or be creatable and writable by this account. Saving writes a probe file to confirm.',
+      'defaults.title': 'Generation defaults',
+      'defaults.desc': 'Used when chat requests do not specify parameters; explicit values in chat always override.',
+      'defaults.imageQuality': 'Default image quality',
+      'defaults.imageQualityHint.aliyun': 'Qwen-Image tier (1K=1024×1024, 2K=2048×2048); overridden when an explicit size is given.',
+      'defaults.imageQualityHint.bytedance': 'ByteDance Seedream tier (1K / 2K / 4K); overridden when an explicit size is given.',
+      'defaults.imageQualityHint.minimax': 'MiniMax-H3-Image area tier (1K / 2K / 4K, default 2K); overridden when an explicit size is given.',
+      'defaults.imageAspectRatio': 'Default aspect ratio',
+      'defaults.imageAspectRatioHint': 'MiniMax-H3-Image default aspect ratio; "auto" lets the model decide from the prompt.',
+      'defaults.aspectAuto': 'auto (model decides)',
+      'defaults.quality.1K': '1K (faster, cheaper)',
+      'defaults.quality.2K': '2K (sharper, larger)',
+      'defaults.quality.4K': '4K (ultra HD)',
+      'defaults.videoResolution': 'Default video resolution',
+      'defaults.videoResolutionHint': 'Overridden when a resolution is specified in chat.',
+      'defaults.resolution.480P': '480P (fastest, cheapest)',
+      'defaults.resolution.720P': '720P (balanced)',
+      'defaults.resolution.768P': '768P (standard)',
+      'defaults.resolution.1080P': '1080P (sharpest)',
+      'defaults.resolution.2K': '2K (ultra sharp)',
+      'defaults.ttsVoice': 'Default CosyVoice voice per model',
+      'defaults.ttsVoice.bytedance': 'Default voice (Doubao Speech 3.0)',
+      'defaults.ttsVoiceCustom': 'Default voice ID (optional)',
+      'defaults.ttsVoiceHint.bytedance': 'Official Simplified Chinese voices of Doubao Speech 3.0 (dialects and foreign languages excluded); defaults to "Jiaochuannv". Leave empty to let the provider decide.',
+      'defaults.voiceProviderDefault': 'Leave empty (provider decides)',
+      'defaults.voiceCustomSaved': 'Saved custom / cloned voice',
+      'defaults.ttsVoice.minimax': 'Default voice (MiniMax)',
+      'defaults.ttsVoiceHint.minimax': 'Official Mandarin Chinese voices of MiniMax (Cantonese and foreign languages excluded); defaults to "Warm Bestie". Leave empty to let the provider decide.',
+      'defaults.ttsVoicePlaceholder.minimax': 'Leave empty for the default voice, or enter voice_id',
+      'defaults.voiceAuto': 'Ask every time',
+      'defaults.groupSystem': 'System voices',
+      'defaults.groupCloned': 'Account cloned voices',
+      'defaults.refreshVoices': 'Refresh cloned voices',
+      'defaults.loadingVoices': 'Loading account cloned voices…',
+      'defaults.voicesUnconfigured': 'System voices are ready to use; configure a Bailian API key to also load cloned voices per model.',
+      'defaults.voicesEmpty': 'Each speech model lists only its supported voices; v3.5 models only support cloned/designed voices for that model.',
+      'defaults.voicesHint': 'Each speech model saves its own default voice and only shows compatible voices; unchecking a model above hides its row.',
+      'defaults.modelClonedOnly': 'Only cloned/designed voices for this model are supported (none found yet)',
+      'defaults.noEnabledTts': 'No speech models are enabled; check at least one in Available models above.',
+      'defaults.save': 'Save',
+      'defaults.clear': 'Clear',
+      'defaults.saved': 'Defaults saved',
       'keys.title': 'API keys',
       'keys.desc': 'Keys go straight into this machine\u2019s credential store. The page, the conversation and the logs only ever see configured or not.',
       'keys.save': 'Save',
@@ -137,31 +213,25 @@ window.__ModuleLoader__.load({
       'keys.present': 'Configured',
       'keys.absent': 'Not configured',
       'keys.unavailable': 'This profile has no credential store, so keys cannot be saved.',
-      'keys.scope.aliyun': 'Controls image, video, speech and voice clone',
-      'keys.scope.bytedance': 'Ark controls image and video; Doubao speech controls speech and voice clone',
+      'keys.scope.aliyun': 'Controls image, video and speech',
+      'keys.scope.bytedance': 'Ark controls image and video; Doubao speech controls speech',
       'keys.scope.minimax': 'Controls all four capabilities',
       'keys.label.dashscopeApiKey': 'Bailian API key',
       'keys.label.arkApiKey': 'Ark API key',
-      'keys.label.speechApiKey': 'Doubao speech API key (new console)',
-      'keys.label.speechAppId': 'Doubao speech APPID (legacy console)',
-      'keys.label.speechAccessToken': 'Doubao speech access token (legacy console)',
+      'keys.label.speechApiKey': 'Doubao speech API key',
       'keys.label.minimaxApiKey': 'MiniMax API key',
-      'keys.hint.dashscopeApiKey': 'The API key from the Bailian console (starts with sk-). Used by image, video, speech and voice clone.',
+      'keys.hint.dashscopeApiKey': 'The API key from the Bailian console (starts with sk-). Used by image, video and speech.',
       'keys.hint.arkApiKey': 'The API key from the Volcengine Ark console. Used for image and video.',
-      'keys.hint.speechApiKey': 'The single API key from the new Doubao speech console. Used for speech and voice clone.',
-      'keys.hint.speechAppId': 'The APPID from the legacy Doubao speech console. Pairs with the access token.',
-      'keys.hint.speechAccessToken': 'The access token from the legacy Doubao speech console. Pairs with the APPID.',
+      'keys.hint.speechApiKey': 'The API key from the Doubao speech console. Used for speech.',
       'keys.hint.minimaxApiKey': 'The API key from the MiniMax console. All four capabilities use it.',
       'tools.title': 'What the agent can do',
-      'tools.desc': 'These four tools are already mounted for this session. Just ask in plain language; you never need the tool name.',
+      'tools.desc': 'These three tools are already mounted for this session. Just ask in plain language; you never need the tool name.',
       'tools.image.name': 'Generate an image',
       'tools.image.example': '"Draw an orange cat on a windowsill with Wanxiang, 16:9"',
       'tools.video.name': 'Generate a video',
       'tools.video.example': '"Make a 5-second ocean wave clip with Seedance"',
       'tools.tts.name': 'Text to speech',
       'tools.tts.example': '"Read this text aloud with a ByteDance voice"',
-      'tools.voice.name': 'Clone a voice',
-      'tools.voice.example': '"Clone a voice from this recording and call it my_voice"',
       'common.refresh': 'Refresh status',
       'common.retry': 'Retry',
       'common.running': 'Saving…',
@@ -232,6 +302,19 @@ window.__ModuleLoader__.load({
 .dms-tool{border:1px solid var(--dsw-alias-border-l2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .dms-toolName{font-size:12px;line-height:18px;font-weight:600}
 .dms-toolExample{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary)}
+.dms-defaultBox{border-top:1px dashed var(--dsw-alias-border-l2);padding-top:10px;margin-top:2px;display:flex;flex-direction:column;gap:8px}
+.dms-defaultHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dms-defaultTitle{font-size:12px;line-height:18px;font-weight:500}
+.dms-defaultGrid{display:flex;flex-direction:column;gap:10px}
+.dms-defaultRow{display:flex;flex-direction:column;gap:4px}
+.dms-defaultLabel{font-size:12px;line-height:18px;font-weight:500}
+.dms-defaultControl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dms-voiceSection{display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px dashed var(--dsw-alias-border-l2)}
+.dms-voiceHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dms-voiceModelHead{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.dms-select{box-sizing:border-box;flex:0 1 280px;min-width:160px;max-width:100%;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1,transparent);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:20px;padding:6px 9px;cursor:pointer}
+.dms-select:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:1px}
+.dms-select:disabled{opacity:.5;cursor:not-allowed}
 `
     // ---------------------------------------------------------------------
     // 数据访问
@@ -266,7 +349,6 @@ window.__ModuleLoader__.load({
         ['image', t('capability.image')],
         ['video', t('capability.video')],
         ['tts', t('capability.tts')],
-        ['voiceClone', t('capability.voiceClone')],
       ]
       return h('div', { className: 'dms-chips' },
         items.map(([key, label]) => h('span', {
@@ -330,15 +412,8 @@ window.__ModuleLoader__.load({
         })))
     }
 
-    function ProviderCard({ t, provider, busyField, onSave, notice, builtin, custom, disabled, modelBusy, onToggle, onRemove, onAdd }) {
-      // 字节的语音两套控制台二选一：新版一个 API Key，旧版 APPID + Token。
-      // 只有旧版**两个**都填了才藏起新版那一行；只填一半时三行都留着，否则
-      // 用户会看到语音全灰却在密钥页找不到补救入口。
-      const speechFields = provider.keyFields.filter(field => field.field.startsWith('speech'))
-      const appId = speechFields.find(field => field.field === 'speechAppId')
-      const accessToken = speechFields.find(field => field.field === 'speechAccessToken')
-      const legacyComplete = appId?.present === true && accessToken?.present === true
-      const visibleFields = provider.keyFields.filter(field => !(field.field === 'speechApiKey' && legacyComplete))
+    function ProviderCard({ t, provider, drafts, busyField, onSave, notice, builtin, custom, disabled, enabledModels, modelBusy, onToggle, onRemove, onAdd, defaults, systemVoices, bytedanceSystemVoices, minimaxSystemVoices, onDefaultsChanged }) {
+      const [modelsOpen, setModelsOpen] = useState(true)
       const anyReady = Object.values(provider.configured ?? {}).some(value => value === true)
 
       return h('section', { className: 'dms-card' },
@@ -349,20 +424,35 @@ window.__ModuleLoader__.load({
         h('p', { className: 'dms-hint' }, t(`keys.scope.${provider.id}`)),
         h(CapabilityChips, { t, configured: provider.configured }),
 
-        h('details', { className: 'dms-modelBox' },
+        h('details', {
+          className: 'dms-modelBox',
+          open: modelsOpen,
+          onToggle: event => setModelsOpen(event.currentTarget.open),
+        },
           h('summary', { className: 'dms-modelSummary' }, t('models.title'), h('span', { className: 'dms-hint' }, t('models.desc'))),
           Object.keys(builtin ?? {}).length === 0 ? null : h('div', { className: 'dms-modelGroups' },
-            ['image', 'video', 'tts', 'voiceClone'].map(capability => h(ModelSection, {
+            ['image', 'video', 'tts'].map(capability => h(ModelSection, {
               key: capability,
               t, providerId: provider.id, capability,
               builtin: builtin?.[capability], custom, disabled, busy: modelBusy,
               onToggle, onRemove,
             }))),
           h(AddModelForm, { t, providerId: provider.id, onAdd })),
-        visibleFields.map(field => {
+
+        h(ProviderDefaults, {
+          t,
+          provider,
+          defaults,
+          enabledModels,
+          systemVoices,
+          bytedanceSystemVoices,
+          minimaxSystemVoices,
+          onChanged: onDefaultsChanged,
+        }),
+        provider.keyFields.map(field => {
           const inputId = `dms-key-${field.field}`
           const hintId = `${inputId}-hint`
-          const value = notice?.drafts?.[field.field] ?? ''
+          const value = drafts?.[field.field] ?? ''
           return h('div', { key: field.field, className: 'dms-keyRow' },
             h('div', { className: 'dms-keyHead' },
               h('label', { className: 'dms-keyName', htmlFor: inputId }, t(`keys.label.${field.field}`)),
@@ -399,6 +489,367 @@ window.__ModuleLoader__.load({
               ? h('span', { className: 'dms-hint' }, notice.text)
               : null)
         }))
+    }
+
+    /** 每家服务商各自的出厂默认音色（与服务端 DEFAULT_GENERATION 保持一致，仅用于下拉框标注「默认」）。 */
+    const BYTEDANCE_DEFAULT_VOICE = 'multi_female_jiaochuannv_v3_uranus_bigtts'
+    const MINIMAX_DEFAULT_VOICE = 'Chinese (Mandarin)_Warm_Bestie'
+
+    /** 每家服务商各自的默认生成参数区块，嵌在对应的 ProviderCard 内部。 */
+    function ProviderDefaults({ t, provider, defaults, enabledModels, systemVoices, bytedanceSystemVoices, minimaxSystemVoices, onChanged }) {
+      const providerId = provider.id
+      const aliyunTtsReady = providerId === 'aliyun' && provider.configured?.tts === true
+      const [busy, setBusy] = useState(false)
+      const [notice, setNotice] = useState()
+      const [voices, setVoices] = useState([])
+      const [voicesConfigured, setVoicesConfigured] = useState(false)
+      const [voicesLoading, setVoicesLoading] = useState(false)
+      const [voicesError, setVoicesError] = useState()
+
+      const loadVoices = useCallback(async () => {
+        setVoicesLoading(true)
+        setVoicesError(undefined)
+        try {
+          const payload = await call('/voices')
+          setVoicesConfigured(payload?.configured === true)
+          setVoices(Array.isArray(payload?.voices) ? payload.voices : [])
+        } catch (failure) {
+          setVoicesError(failure.message)
+        } finally {
+          setVoicesLoading(false)
+        }
+      }, [])
+
+      useEffect(() => {
+        if (providerId !== 'aliyun') return
+        if (aliyunTtsReady) {
+          loadVoices()
+        } else {
+          setVoices([])
+          setVoicesConfigured(false)
+          setVoicesError(undefined)
+        }
+      }, [providerId, aliyunTtsReady, loadVoices])
+
+      const save = async (field, value) => {
+        setBusy(true)
+        setNotice(undefined)
+        try {
+          const next = await call('/defaults', { provider: providerId, [field]: value })
+          onChanged(next)
+          setNotice({ ok: true, text: t('defaults.saved') })
+        } catch (failure) {
+          setNotice({ ok: false, text: failure.message })
+        } finally {
+          setBusy(false)
+        }
+      }
+
+      const saveModelVoice = (modelId, value) => save('ttsVoices', { [modelId]: value })
+
+      const idPrefix = `dms-default-${providerId}`
+
+      // 按场景分组必须在组件顶部无条件调用：放在 if 分支里会让 hook 数量随 providerId 变化，
+      // 一旦 providerId 切换就直接抛 "Rendered more hooks than during the previous render"。
+      const groupByScene = useCallback(list => {
+        const map = new Map()
+        for (const voice of list) {
+          const scene = voice.scene || '其他'
+          if (!map.has(scene)) map.set(scene, [])
+          map.get(scene).push(voice)
+        }
+        return [...map.entries()]
+      }, [])
+      const bytedanceVoiceList = Array.isArray(bytedanceSystemVoices) ? bytedanceSystemVoices : []
+      const minimaxVoiceList = Array.isArray(minimaxSystemVoices) ? minimaxSystemVoices : []
+      const bytedanceVoiceGroups = useMemo(() => groupByScene(bytedanceVoiceList), [groupByScene, bytedanceVoiceList])
+      const minimaxVoiceGroups = useMemo(() => groupByScene(minimaxVoiceList), [groupByScene, minimaxVoiceList])
+
+      if (providerId === 'aliyun') {
+        const cur = defaults ?? {
+          imageQuality: '1K',
+          videoResolution: '1080P',
+          ttsVoices: { 'cosyvoice-v3-flash': 'longqiang_v3', 'cosyvoice-v3-plus': 'longanyang' },
+        }
+        const voiceMap = cur.ttsVoices ?? {}
+        const sysList = Array.isArray(systemVoices) ? systemVoices : []
+        const ttsModels = Array.isArray(enabledModels?.tts) ? enabledModels.tts : []
+
+        let voiceHint
+        if (!aliyunTtsReady && !voicesConfigured) {
+          voiceHint = t('defaults.voicesUnconfigured')
+        } else if (voicesLoading) {
+          voiceHint = t('defaults.loadingVoices')
+        } else if (voicesError === undefined && voicesConfigured && voices.length === 0) {
+          voiceHint = t('defaults.voicesEmpty')
+        } else {
+          voiceHint = t('defaults.voicesHint')
+        }
+
+        const renderModelVoiceOptions = (modelId, savedVoice) => {
+          const compatibleSys = sysList.filter(v => Array.isArray(v.models) && v.models.includes(modelId))
+          const compatibleCloned = voices.filter(v => v.targetModel === modelId)
+          const hasSaved = savedVoice === ''
+            || compatibleSys.some(v => v.id === savedVoice)
+            || compatibleCloned.some(v => v.id === savedVoice)
+
+          let sysNodes = null
+          if (compatibleSys.length > 0 && compatibleSys.length <= 5) {
+            sysNodes = h('optgroup', { label: t('defaults.groupSystem') },
+              compatibleSys.map(voice => h('option', { key: voice.id, value: voice.id },
+                `${voice.label} (${voice.id})`)))
+          } else if (compatibleSys.length > 5) {
+            const byScene = new Map()
+            for (const voice of compatibleSys) {
+              const scene = voice.scene || '其他'
+              if (!byScene.has(scene)) byScene.set(scene, [])
+              byScene.get(scene).push(voice)
+            }
+            sysNodes = [...byScene.entries()].map(([scene, items]) => h('optgroup', { key: scene, label: scene },
+              items.map(voice => h('option', { key: voice.id, value: voice.id },
+                `${voice.label} (${voice.id})${voice.id === 'longqiang_v3' ? ` · ${t('models.default')}` : ''}`))))
+          }
+
+          return {
+            compatibleSys,
+            compatibleCloned,
+            nodes: [
+              h('option', { key: '__auto__', value: '' }, t('defaults.voiceAuto')),
+              !hasSaved ? h('option', { key: '__saved__', value: savedVoice }, savedVoice) : null,
+              sysNodes,
+              compatibleCloned.length > 0
+                ? h('optgroup', { key: '__cloned__', label: t('defaults.groupCloned') },
+                  compatibleCloned.map(voice => h('option', { key: voice.id, value: voice.id }, voice.id)))
+                : null,
+            ],
+          }
+        }
+
+        return h('div', { className: 'dms-defaultBox' },
+          h('div', { className: 'dms-defaultHead' },
+            h('span', { className: 'dms-defaultTitle' }, t('defaults.title')),
+            h('span', { className: 'dms-hint' }, t('defaults.desc'))),
+          h('div', { className: 'dms-defaultGrid' },
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-image-quality` }, t('defaults.imageQuality')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-image-quality`,
+                  className: 'dms-select',
+                  value: cur.imageQuality ?? '1K',
+                  disabled: busy,
+                  onChange: event => save('imageQuality', event.target.value),
+                },
+                h('option', { value: '1K' }, t('defaults.quality.1K')),
+                h('option', { value: '2K' }, t('defaults.quality.2K')))),
+              h('span', { className: 'dms-hint' }, t('defaults.imageQualityHint.aliyun'))),
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-video-resolution` }, t('defaults.videoResolution')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-video-resolution`,
+                  className: 'dms-select',
+                  value: cur.videoResolution ?? '1080P',
+                  disabled: busy,
+                  onChange: event => save('videoResolution', event.target.value),
+                },
+                h('option', { value: '480P' }, t('defaults.resolution.480P')),
+                h('option', { value: '720P' }, t('defaults.resolution.720P')),
+                h('option', { value: '1080P' }, t('defaults.resolution.1080P')))),
+              h('span', { className: 'dms-hint' }, t('defaults.videoResolutionHint'))),
+            h('div', { className: 'dms-voiceSection' },
+              h('div', { className: 'dms-voiceHead' },
+                h('span', { className: 'dms-defaultLabel' }, t('defaults.ttsVoice')),
+                h('button', {
+                  type: 'button',
+                  className: 'dms-btn dms-btnSmall',
+                  disabled: busy || voicesLoading || !aliyunTtsReady,
+                  onClick: loadVoices,
+                }, t('defaults.refreshVoices'))),
+              ttsModels.length === 0
+                ? h('span', { className: 'dms-hint' }, t('defaults.noEnabledTts'))
+                : ttsModels.map(entry => {
+                  const savedVoice = voiceMap[entry.id] ?? ''
+                  const { compatibleSys, compatibleCloned, nodes } = renderModelVoiceOptions(entry.id, savedVoice)
+                  const selectId = `${idPrefix}-voice-${entry.id}`
+                  return h('div', { key: entry.id, className: 'dms-defaultRow' },
+                    h('div', { className: 'dms-voiceModelHead' },
+                      h('label', { className: 'dms-defaultLabel', htmlFor: selectId }, entry.label),
+                      h('code', { className: 'dms-modelId' }, entry.id)),
+                    h('div', { className: 'dms-defaultControl' },
+                      h('select', {
+                        id: selectId,
+                        className: 'dms-select',
+                        value: savedVoice,
+                        disabled: busy,
+                        onChange: event => saveModelVoice(entry.id, event.target.value),
+                      }, nodes)),
+                    compatibleSys.length === 0 && compatibleCloned.length === 0 && savedVoice === ''
+                      ? h('span', { className: 'dms-hint' }, t('defaults.modelClonedOnly'))
+                      : null)
+                }),
+              voicesError === undefined ? null : h('div', { className: 'dms-alert', role: 'alert' }, voicesError),
+              h('span', { className: 'dms-hint' }, voiceHint))),
+          notice === undefined ? null : notice.ok
+            ? h('span', { className: 'dms-hint' }, notice.text)
+            : h('div', { className: 'dms-alert', role: 'alert' }, notice.text))
+      }
+
+      if (providerId === 'bytedance') {
+        const cur = defaults ?? { imageQuality: '2K', videoResolution: '720P', ttsVoice: '' }
+        // 服务端把「用户主动留空」存成 __provider__ 哨兵（用于和旧版遗留空串区分），下拉框里显示为空。
+        const rawVoice = cur.ttsVoice ?? ''
+        const savedVoice = rawVoice === '__provider__' ? '' : rawVoice
+        // 音色分组已在组件顶部算好（bytedanceVoiceGroups）；复刻槽位 / 自定义 ID 走「已保存」兜底项。
+        return h('div', { className: 'dms-defaultBox' },
+          h('div', { className: 'dms-defaultHead' },
+            h('span', { className: 'dms-defaultTitle' }, t('defaults.title')),
+            h('span', { className: 'dms-hint' }, t('defaults.desc'))),
+          h('div', { className: 'dms-defaultGrid' },
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-image-quality` }, t('defaults.imageQuality')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-image-quality`,
+                  className: 'dms-select',
+                  value: cur.imageQuality ?? '2K',
+                  disabled: busy,
+                  onChange: event => save('imageQuality', event.target.value),
+                },
+                h('option', { value: '1K' }, t('defaults.quality.1K')),
+                h('option', { value: '2K' }, t('defaults.quality.2K')),
+                h('option', { value: '4K' }, t('defaults.quality.4K')))),
+              h('span', { className: 'dms-hint' }, t('defaults.imageQualityHint.bytedance'))),
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-video-resolution` }, t('defaults.videoResolution')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-video-resolution`,
+                  className: 'dms-select',
+                  value: cur.videoResolution ?? '720P',
+                  disabled: busy,
+                  onChange: event => save('videoResolution', event.target.value),
+                },
+                h('option', { value: '480P' }, t('defaults.resolution.480P')),
+                h('option', { value: '720P' }, t('defaults.resolution.720P')),
+                h('option', { value: '1080P' }, t('defaults.resolution.1080P')))),
+              h('span', { className: 'dms-hint' }, t('defaults.videoResolutionHint'))),
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-tts-voice` }, t('defaults.ttsVoice.bytedance')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-tts-voice`,
+                  className: 'dms-select',
+                  value: savedVoice,
+                  disabled: busy,
+                  onChange: event => save('ttsVoice', event.target.value),
+                },
+                  h('option', { key: '__auto__', value: '' }, t('defaults.voiceProviderDefault')),
+                  // 已保存但不在官方简体列表里的值（复刻槽位 S_xxx / 自定义 ID）仍要可见、可保留。
+                  savedVoice !== '' && !bytedanceVoiceList.some(v => v.id === savedVoice)
+                    ? h('option', { key: '__saved__', value: savedVoice }, `${savedVoice} · ${t('defaults.voiceCustomSaved')}`)
+                    : null,
+                  bytedanceVoiceGroups.map(([scene, items]) => h('optgroup', { key: scene, label: scene },
+                    items.map(voice => h('option', { key: voice.id, value: voice.id },
+                      `${voice.label} (${voice.id})${voice.id === BYTEDANCE_DEFAULT_VOICE ? ` · ${t('models.default')}` : ''}`))))),
+                savedVoice !== ''
+                  ? h('button', {
+                    type: 'button',
+                    className: 'dms-btn dms-btnSmall',
+                    disabled: busy,
+                    onClick: () => save('ttsVoice', ''),
+                  }, t('defaults.clear'))
+                  : null),
+              h('span', { className: 'dms-hint' }, t('defaults.ttsVoiceHint.bytedance')))),
+          notice === undefined ? null : notice.ok
+            ? h('span', { className: 'dms-hint' }, notice.text)
+            : h('div', { className: 'dms-alert', role: 'alert' }, notice.text))
+      }
+
+      if (providerId === 'minimax') {
+        const cur = defaults ?? { imageAspectRatio: 'auto', videoResolution: '2K', ttsVoice: '' }
+        // 服务端把「用户主动留空」存成 __provider__ 哨兵，下拉框里显示为空。
+        const rawVoice = cur.ttsVoice ?? ''
+        const savedVoice = rawVoice === '__provider__' ? '' : rawVoice
+        // 音色分组已在组件顶部算好（minimaxVoiceGroups）。
+        return h('div', { className: 'dms-defaultBox' },
+          h('div', { className: 'dms-defaultHead' },
+            h('span', { className: 'dms-defaultTitle' }, t('defaults.title')),
+            h('span', { className: 'dms-hint' }, t('defaults.desc'))),
+          h('div', { className: 'dms-defaultGrid' },
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-image-aspect` }, t('defaults.imageAspectRatio')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-image-aspect`,
+                  className: 'dms-select',
+                  value: cur.imageAspectRatio ?? 'auto',
+                  disabled: busy,
+                  onChange: event => save('imageAspectRatio', event.target.value),
+                },
+                ['auto', '1:1', '16:9', '9:16', '4:3', '3:4', '3:2', '2:3', '21:9'].map(ratio =>
+                  h('option', { key: ratio, value: ratio }, ratio === 'auto' ? t('defaults.aspectAuto') : ratio)))),
+              h('span', { className: 'dms-hint' }, t('defaults.imageAspectRatioHint'))),
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-image-quality` }, t('defaults.imageQuality')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-image-quality`,
+                  className: 'dms-select',
+                  value: cur.imageQuality ?? '2K',
+                  disabled: busy,
+                  onChange: event => save('imageQuality', event.target.value),
+                },
+                h('option', { value: '1K' }, t('defaults.quality.1K')),
+                h('option', { value: '2K' }, t('defaults.quality.2K')),
+                h('option', { value: '4K' }, t('defaults.quality.4K')))),
+              h('span', { className: 'dms-hint' }, t('defaults.imageQualityHint.minimax'))),
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-video-resolution` }, t('defaults.videoResolution')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-video-resolution`,
+                  className: 'dms-select',
+                  value: cur.videoResolution ?? '2K',
+                  disabled: busy,
+                  onChange: event => save('videoResolution', event.target.value),
+                },
+                h('option', { value: '768P' }, t('defaults.resolution.768P')),
+                h('option', { value: '2K' }, t('defaults.resolution.2K')))),
+              h('span', { className: 'dms-hint' }, t('defaults.videoResolutionHint'))),
+            h('div', { className: 'dms-defaultRow' },
+              h('label', { className: 'dms-defaultLabel', htmlFor: `${idPrefix}-tts-voice` }, t('defaults.ttsVoice.minimax')),
+              h('div', { className: 'dms-defaultControl' },
+                h('select', {
+                  id: `${idPrefix}-tts-voice`,
+                  className: 'dms-select',
+                  value: savedVoice,
+                  disabled: busy,
+                  onChange: event => save('ttsVoice', event.target.value),
+                },
+                  h('option', { key: '__auto__', value: '' }, t('defaults.voiceProviderDefault')),
+                  // 已保存但不在官方简体列表里的值（自定义 / 复刻音色）仍要可见、可保留。
+                  savedVoice !== '' && !minimaxVoiceList.some(v => v.id === savedVoice)
+                    ? h('option', { key: '__saved__', value: savedVoice }, `${savedVoice} · ${t('defaults.voiceCustomSaved')}`)
+                    : null,
+                  minimaxVoiceGroups.map(([scene, items]) => h('optgroup', { key: scene, label: scene },
+                    items.map(voice => h('option', { key: voice.id, value: voice.id },
+                      `${voice.label} (${voice.id})${voice.id === MINIMAX_DEFAULT_VOICE ? ` · ${t('models.default')}` : ''}`))))),
+                savedVoice !== ''
+                  ? h('button', {
+                    type: 'button',
+                    className: 'dms-btn dms-btnSmall',
+                    disabled: busy,
+                    onClick: () => save('ttsVoice', ''),
+                  }, t('defaults.clear'))
+                  : null),
+              h('span', { className: 'dms-hint' }, t('defaults.ttsVoiceHint.minimax')))),
+          notice === undefined ? null : notice.ok
+            ? h('span', { className: 'dms-hint' }, notice.text)
+            : h('div', { className: 'dms-alert', role: 'alert' }, notice.text))
+      }
+
+      return null
     }
 
     /** 存储位置：留空保存即恢复默认。保存后回读 Host 的解析结果，不自己猜。 */
@@ -493,7 +944,7 @@ window.__ModuleLoader__.load({
             'aria-label': t('models.capability'),
             onChange: event => setCapability(event.target.value),
           },
-          ['image', 'video', 'tts', 'voiceClone'].map(cap => h('option', { key: cap, value: cap }, t(`capability.${cap}`)))),
+          ['image', 'video', 'tts'].map(cap => h('option', { key: cap, value: cap }, t(`capability.${cap}`)))),
           h('input', {
             className: 'dms-input',
             placeholder: t('models.idPlaceholder'),
@@ -580,7 +1031,7 @@ window.__ModuleLoader__.load({
           const next = await call('/keys', { field, value })
           applyStatus(next)
           setDrafts(current => ({ ...current, [field]: '' }))
-          setNotice({ field, text: t('keys.saved'), drafts: {} })
+          setNotice({ field, text: t('keys.saved') })
         } catch (failure) {
           setNotice({ field, text: failure.message })
         } finally {
@@ -589,16 +1040,11 @@ window.__ModuleLoader__.load({
       }, [t, applyStatus])
 
       const saveFace = useMemo(() => ({ draft, commit }), [draft, commit])
-      const noticeFor = useMemo(
-        () => (notice === undefined ? undefined : { ...notice, drafts }),
-        [notice, drafts],
-      )
 
       const tools = useMemo(() => ([
         { key: 'image', name: t('tools.image.name'), example: t('tools.image.example') },
         { key: 'video', name: t('tools.video.name'), example: t('tools.video.example') },
         { key: 'tts', name: t('tools.tts.name'), example: t('tools.tts.example') },
-        { key: 'voice', name: t('tools.voice.name'), example: t('tools.voice.example') },
       ]), [t])
 
       if (status !== undefined && status.credentialsAvailable === false) {
@@ -645,17 +1091,24 @@ window.__ModuleLoader__.load({
           key: provider.id,
           t,
           provider,
+          drafts,
           busyField,
           onSave: saveFace,
           builtin: status?.builtinModels?.[provider.id],
           custom: status?.customModels ?? [],
           disabled: status?.disabledModels ?? [],
+          enabledModels: status?.models?.[provider.id],
+          defaults: status?.defaults?.[provider.id],
+          systemVoices: status?.systemVoices,
+          bytedanceSystemVoices: status?.bytedanceSystemVoices,
+          minimaxSystemVoices: status?.minimaxSystemVoices,
+          onDefaultsChanged: applyStatus,
           modelBusy,
           onToggle: toggleModel,
           onRemove: removeModel,
           onAdd: addModel,
-          notice: noticeFor?.field !== undefined && provider.keyFields.some(field => field.field === noticeFor.field)
-            ? noticeFor
+          notice: notice?.field !== undefined && provider.keyFields.some(field => field.field === notice.field)
+            ? notice
             : undefined,
         })),
 

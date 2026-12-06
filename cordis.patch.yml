@@ -1,6 +1,7 @@
 # dsh-media-studio：把多媒体工作台的 Host 半（三家厂商的调用代理）挂进当前 profile。
 # 密钥不写在这里：由插件页面写入 credential store，按引用名解析。
+# id 是插件行的标识（保持简短），name 必须与 package.json 的包名完全一致。
 - insert:
     - id: dsh-media-studio
-      name: 'dsh-media-studio'
+      name: '@leguandemomotou/dsh-media-studio'
       config: {}

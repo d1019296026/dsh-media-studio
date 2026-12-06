@@ -1,18 +1,30 @@
 {
-  "name": "dsh-media-studio",
+  "name": "@leguandemomotou/dsh-media-studio",
   "version": "0.1.0",
-  "private": true,
-  "description": "在 DSH 左侧栏打开一个多媒体工作台：调用阿里通义万相、字节方舟、MiniMax 的生图、生视频、语音合成与语音复刻。",
+  "description": "在 DSH 设置的「多媒体生成」里配置 API Key，然后在聊天框里直接让 Agent 生图、生视频、做语音合成与声音复刻。支持阿里百炼、字节方舟、MiniMax。",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
     "image-generation",
     "video-generation",
     "tts",
-    "voice-clone"
+    "voice-clone",
+    "minimax",
+    "dashscope",
+    "seedream",
+    "seedance"
   ],
   "type": "module",
   "license": "MIT",
+  "author": "leguandemomotou",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d1019296026/dsh-media-studio.git"
+  },
+  "homepage": "https://github.com/d1019296026/dsh-media-studio#readme",
+  "bugs": {
+    "url": "https://github.com/d1019296026/dsh-media-studio/issues"
+  },
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
