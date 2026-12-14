@@ -1,5 +1,8 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-media-studio',
+  // 这个 id 必须与 package.json 的包名完全一致：DSH 按包名核对客户端模块有没有
+  // 「认领」自己的注册，写成旧名会报 "loaded without registering ... via __ModuleLoader__.load"
+  // 并导致插件在设置页同步失败。
+  id: '@leguandemomotou/dsh-media-studio',
   factory(require) {
     const React = require('react')
     const h = React.createElement
